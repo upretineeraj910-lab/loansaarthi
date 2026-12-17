@@ -1,6 +1,6 @@
 .reviewSection {
-  padding-top: 4rem;
-  padding-bottom: 4rem;
+  padding-top: 3rem;
+  padding-bottom: 1.5rem;
 }
 
 .container {
@@ -31,14 +31,14 @@
   font-weight: 700;
   text-align: center;
   color: #ffffff;
-  margin-bottom: 2.5rem;
+  margin-bottom: 1.75rem;
 }
 
 /* --- FIX: Layout Shift Prevention --- */
 .widgetWrapper {
   width: 100%;
   /* Mobile: Header (Rating/Button) + Long Review Card ke liye minimum space */
-  min-height: 460px; 
+  min-height: 360px; 
   display: flex;
   flex-direction: column;
 }
@@ -46,7 +46,7 @@
 @media (min-width: 768px) {
   .widgetWrapper {
     /* Desktop: Layout height according to horizontal reviews grid */
-    min-height: 380px; 
+    min-height: 300px; 
   }
 }
 

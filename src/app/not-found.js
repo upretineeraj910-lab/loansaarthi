@@ -29,7 +29,7 @@ export default function NotFound() {
           <Link href="/" className="nf-btn-primary">
             <Home size={16} aria-hidden="true" /> Back to Home
           </Link>
-          <a href="tel:917669486600" className="nf-btn-secondary">
+          <a href="tel:919891140505" className="nf-btn-secondary">
             <Phone size={16} aria-hidden="true" /> Call Us
           </a>
         </div>

@@ -323,8 +323,8 @@ export default function CheckEligibilityPage() {
             Our experienced loan advisors compare 42+ partner banks to find the
             lowest interest rates, maximum loan limits, and zero upfront processing fees.
           </p>
-          <a href="tel:919810168635" className={styles.ctaBtn}>
-            <span>Talk to a Loan Specialist (+91 98101 68635)</span>
+          <a href="tel:919891140505" className={styles.ctaBtn}>
+            <span>Talk to a Loan Specialist (+91 98911 40505)</span>
             <ArrowRight size={17} />
           </a>
         </div>

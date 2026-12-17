@@ -11,6 +11,8 @@ export interface IEligibilityLead extends Document {
   cibil?: string;
   maxLoanEligible?: number;
   estimatedEmi?: number;
+  foirPercent?: number;
+  eligibilityStatus?: string;
   source: string;
   createdAt: Date;
   updatedAt: Date;
@@ -59,6 +61,14 @@ const EligibilityLeadSchema = new Schema<IEligibilityLead>(
     estimatedEmi: {
       type: Number,
       default: 0,
+    },
+    foirPercent: {
+      type: Number,
+      default: 0,
+    },
+    eligibilityStatus: {
+      type: String,
+      default: "good",
     },
     source: {
       type: String,

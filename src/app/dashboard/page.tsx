@@ -53,8 +53,15 @@ interface EligibilityItem {
   fullName: string;
   phone: string;
   loanType: string;
+  occupation?: string;
   monthlyIncome: number;
+  existingEmi?: number;
+  cibil?: string;
   maxLoanEligible: number;
+  estimatedEmi?: number;
+  foirPercent?: number;
+  eligibilityStatus?: string;
+  source?: string;
   createdAt: string;
 }
 
@@ -596,48 +603,72 @@ export default function Dashboard() {
                   <tr>
                     <th>Applicant Name</th>
                     <th>Contact</th>
-                    <th>Loan Category</th>
+                    <th>Loan &amp; Profile</th>
                     <th>Monthly Income</th>
-                    <th>Max Calculated Limit</th>
+                    <th>Existing EMI</th>
+                    <th>CIBIL Score</th>
+                    <th>Max Limit / Est. EMI</th>
                     <th>Date</th>
-                    <th>Source</th>
+                    <th>Status</th>
                   </tr>
                 </thead>
                 <tbody>
                   {loading ? (
                     <tr>
-                      <td colSpan={7} style={{ textAlign: 'center', padding: '2rem' }}>
+                      <td colSpan={9} style={{ textAlign: 'center', padding: '2rem' }}>
                         Loading eligibility records...
                       </td>
                     </tr>
                   ) : filteredEligibility.length === 0 ? (
                     <tr>
-                      <td colSpan={7} style={{ textAlign: 'center', padding: '2rem', color: '#94a3b8' }}>
+                      <td colSpan={9} style={{ textAlign: 'center', padding: '2rem', color: '#94a3b8' }}>
                         No eligibility records found.
                       </td>
                     </tr>
                   ) : (
-                    filteredEligibility.map((item) => (
-                      <tr key={item.id}>
-                        <td>
-                          <strong>{item.fullName}</strong>
-                        </td>
-                        <td>{item.phone}</td>
-                        <td>{item.loanType}</td>
-                        <td>{formatINR(item.monthlyIncome)} / mo</td>
-                        <td>
-                          <strong style={{ color: '#f5c563' }}>
-                            {formatINR(item.maxLoanEligible)}
-                          </strong>
-                        </td>
-                        <td>{formatDate(item.createdAt)}</td>
-                        <td>
-                          <span className={`${styles.badge} ${styles.badgeApproved}`}>
-                            Pre-Qualified
-                          </span>
-                        </td>
-                      </tr>
-                    ))
+                    filteredEligibility.map((item) => {
+                      const cibilLabel =
+                        item.cibil === 'below650'
+                          ? 'Below 650'
+                          : item.cibil === 'unknown' || !item.cibil
+                            ? 'Not Sure'
+                            : item.cibil;
+                      return (
+                        <tr key={item.id}>
+                          <td>
+                            <strong>{item.fullName}</strong>
+                          </td>
+                          <td>{item.phone}</td>
+                          <td>
+                            <div>{item.loanType}</div>
+                            <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
+                              {item.occupation || 'Salaried'}
+                            </div>
+                          </td>
+                          <td>{formatINR(item.monthlyIncome)} / mo</td>
+                          <td>{formatINR(item.existingEmi || 0)} / mo</td>
+                          <td>
+                            <span className={styles.badge}>
+                              {cibilLabel}
+                            </span>
+                          </td>
+                          <td>
+                            <strong style={{ color: '#f5c563' }}>
+                              {formatINR(item.maxLoanEligible)}
+                            </strong>
+                            <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
+                              EMI: {formatINR(item.estimatedEmi || 0)} / mo
+                            </div>
+                          </td>
+                          <td>{formatDate(item.createdAt)}</td>
+                          <td>
+                            <span className={`${styles.badge} ${styles.badgeApproved}`}>
+                              {item.eligibilityStatus ? item.eligibilityStatus.toUpperCase() : 'Pre-Qualified'}
+                            </span>
+                          </td>
+                        </tr>
+                      );
+                    })
                   )}
                 </tbody>
               </table>

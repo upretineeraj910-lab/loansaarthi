@@ -81,7 +81,7 @@ export default function PrivacyPolicyPage() {
             <p className="font-medium text-slate-900">LoanSaarthi Privacy Team</p>
             <p className="text-sm text-slate-600">Address: 2151/9B Goswami Girdhari Lal Marg, New Patel Nagar, Shadipur, Delhi - 110008</p>
             <p className="text-sm text-slate-600">Email: <a href="mailto:contactus@loansaarthi.com" className="text-emerald-600 underline">contactus@loansaarthi.com</a></p>
-            <p className="text-sm text-slate-600">Phone: +91-9810168635 / 011-25792874</p>
+            <p className="text-sm text-slate-600">Phone: +91-9891140505 / 011-25792874</p>
           </div>
         </div>
       </div>

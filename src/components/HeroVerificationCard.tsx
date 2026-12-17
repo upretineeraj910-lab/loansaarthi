@@ -279,6 +279,9 @@ export default function HeroVerificationCard() {
 
               <input
                 type="tel"
+                name="phone"
+                inputMode="numeric"
+                autoComplete="tel-national"
                 maxLength={10}
                 placeholder="10-digit Number"
                 value={phone}
@@ -344,7 +347,9 @@ export default function HeroVerificationCard() {
 
             <input
               type="text"
+              name="otp"
               inputMode="numeric"
+              autoComplete="one-time-code"
               maxLength={6}
               placeholder="••••••"
               value={otp}

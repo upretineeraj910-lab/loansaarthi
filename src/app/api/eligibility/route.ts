@@ -41,6 +41,8 @@ export async function POST(req: Request) {
       cibil: body.cibil || "unknown",
       maxLoanEligible: Number(body.loanAmount || body.maxLoan || 0),
       estimatedEmi: Number(body.emi || 0),
+      foirPercent: Number(body.foirPercent || 0),
+      eligibilityStatus: body.eligibilityStatus || "good",
       source: "Eligibility Checker",
     };
 

@@ -238,6 +238,56 @@
   margin: 0;
 }
 
+.featureLink {
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.featureLink:hover h3 {
+  color: #f5c563;
+}
+
+.featureFull {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  text-align: left;
+  gap: 1rem;
+  padding: 0.95rem 1.2rem;
+  border-radius: 14px;
+  background: rgba(245, 197, 99, 0.06);
+  border: 1px solid rgba(245, 197, 99, 0.24);
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.featureFull:hover {
+  background: rgba(245, 197, 99, 0.12);
+  border-color: rgba(245, 197, 99, 0.55);
+  transform: translateY(-2px);
+}
+
+.featureFull .icon {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.featureFullText {
+  display: flex;
+  flex-direction: column;
+}
+
+.externalArrow {
+  display: inline-block;
+  color: #f5c563;
+  font-size: 0.9rem;
+  margin-left: 0.25rem;
+  transition: transform 0.25s ease;
+}
+
+.featureFull:hover .externalArrow {
+  transform: translate(2px, -2px);
+}
+
 /* Responsive adjustments */
 @media (max-width: 968px) {
   .hero {
@@ -293,6 +343,12 @@
 
   .card {
     padding: 2.5rem 1.25rem 2rem;
+  }
+
+  .featureFull {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.65rem;
   }
 }
 

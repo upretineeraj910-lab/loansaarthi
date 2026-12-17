@@ -6,6 +6,8 @@ type Feature = {
   title: string;
   sub: string;
   href?: string;
+  external?: boolean;
+  fullWidth?: boolean;
   icon: ReactNode;
 };
 
@@ -54,6 +56,21 @@ const FEATURES: Feature[] = [
       </svg>
     ),
   },
+  {
+    title: "Check Your Bank Statement",
+    sub: "Instant AI-powered statement analysis & loan readiness check",
+    href: "https://bank-statement-analyzer-v1.onrender.com/",
+    external: true,
+    fullWidth: true,
+    icon: (
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M12 6h16l10 10v24a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" />
+        <path d="M28 6v10h10" />
+        <path d="M17 31l5-5 4 4 6-7" />
+        <line x1="17" y1="36" x2="31" y2="36" />
+      </svg>
+    ),
+  },
 ];
 
 export default function LuxuryHero() {
@@ -89,7 +106,25 @@ export default function LuxuryHero() {
             <span className={styles.badge}>Why Choose Loan Saarthi</span>
             <div className={styles.grid}>
               {FEATURES.map((f) => {
-                const content = (
+                const cardClass = [
+                  styles.feature,
+                  f.href ? styles.featureLink : "",
+                  f.fullWidth ? styles.featureFull : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ");
+
+                const content = f.fullWidth ? (
+                  <>
+                    <div className={styles.icon}>{f.icon}</div>
+                    <div className={styles.featureFullText}>
+                      <h3>
+                        {f.title} <span className={styles.externalArrow} aria-hidden="true">↗</span>
+                      </h3>
+                      <p>{f.sub}</p>
+                    </div>
+                  </>
+                ) : (
                   <>
                     <div className={styles.icon}>{f.icon}</div>
                     <h3>{f.title}</h3>
@@ -97,18 +132,32 @@ export default function LuxuryHero() {
                   </>
                 );
 
-                return f.href ? (
-                  <Link
-                    key={f.title}
-                    href={f.href}
-                    className={`${styles.feature} ${styles.featureLink}`}
-                  >
+                if (!f.href) {
+                  return (
+                    <div key={f.title} className={cardClass}>
+                      {content}
+                    </div>
+                  );
+                }
+
+                if (f.external) {
+                  return (
+                    <a
+                      key={f.title}
+                      href={f.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={cardClass}
+                    >
+                      {content}
+                    </a>
+                  );
+                }
+
+                return (
+                  <Link key={f.title} href={f.href} className={cardClass}>
                     {content}
                   </Link>
-                ) : (
-                  <div key={f.title} className={styles.feature}>
-                    {content}
-                  </div>
                 );
               })}
             </div>

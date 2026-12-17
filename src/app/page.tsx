@@ -1,3 +1,5 @@
+import fs from "fs";
+import path from "path";
 import Script from "next/script";
 import Image from "next/image";
 import { Phone, MessageCircle, ArrowRight } from "lucide-react";
@@ -11,6 +13,10 @@ import Eyebrow from "@/components/Eyebrow";
 import EmiCalculator from "@/components/loan/LoanEmiCalculator";
 import Faq from "@/components/Faq";
 import GoogleReviews from "@/components/GoogleReviews";
+import VideoReviews from "@/components/VideoReviews";
+import CompanyAchievements, {
+  type AchievementImage,
+} from "@/components/CompanyAchievements";
 import WhyChooseUs from "@/components/Experience";
 import LuxuryHero from "@/components/LuxuryHero";
 import { WHY, BANKS, FAQS } from "@/components/content";
@@ -22,12 +28,55 @@ import "./main.css";
 import EligibilityChecker from "@/components/EligibilityChecker";
 
 
+const IMAGE_EXT_REGEX = /\.(jpe?g|png|webp|avif)$/i;
+
+function scanPublicImages(folderName: string): AchievementImage[] {
+  const baseDir = path.join(process.cwd(), "public", folderName);
+  if (!fs.existsSync(baseDir)) return [];
+
+  const collected: string[] = [];
+
+  const walk = (dir: string) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const fullPath = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(fullPath);
+      } else if (entry.isFile() && IMAGE_EXT_REGEX.test(entry.name)) {
+        const rel = path.relative(path.join(process.cwd(), "public"), fullPath);
+        collected.push("/" + rel.replace(/\\/g, "/"));
+      }
+    }
+  };
+
+  try {
+    walk(baseDir);
+  } catch {
+    return [];
+  }
+
+  collected.sort((a, b) =>
+    a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" })
+  );
+
+  return collected.map((imgPath, index) => ({
+    id: `achievement-${index + 1}`,
+    image: imgPath,
+  }));
+}
+
+function getAchievementImages(): AchievementImage[] {
+  const fromAchievements = scanPublicImages("achievements");
+  if (fromAchievements.length > 0) return fromAchievements;
+  return scanPublicImages("loansaarthi-photos");
+}
+
 /**
  * LoanSaarthi Home Page
  * Central portal featuring luxury hero, lender network, loan comparison engine,
  * interactive EMI calculator, customer testimonials, and verified loan application flow.
  */
 export default function Home() {
+  const achievementImages = getAchievementImages();
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -37,7 +86,7 @@ export default function Home() {
         name: "LoanSaarthi",
         url: "https://www.loansaarthi.com",
         logo: "https://www.loansaarthi.com/logo.png",
-        telephone: "+91-9810168635",
+        telephone: "+91-9891140505",
         priceRange: "₹₹",
         address: {
           "@type": "PostalAddress",
@@ -118,6 +167,9 @@ export default function Home() {
       <div className="testimonials testimonials-container">
         <GoogleReviews />
       </div>
+
+      {/* ---------------- VIDEO REVIEWS ---------------- */}
+      {/* <VideoReviews /> */}
 
       {/* ---------------- LOAN PRODUCTS & CATEGORIES ---------------- */}
       <div id="Loan">
@@ -224,6 +276,9 @@ export default function Home() {
         </Reveal>
       </section>
 
+      {/* ---------------- COMPANY ACHIEVEMENTS & MILESTONES ---------------- */}
+      <CompanyAchievements images={achievementImages} />
+
       {/* ---------------- FREQUENTLY ASKED QUESTIONS ---------------- */}
       <section id="faq" className="faq-section">
         <div className="faq-container">
@@ -239,10 +294,10 @@ export default function Home() {
 
       {/* ---------------- MOBILE STICKY CALL-TO-ACTION ---------------- */}
       <div className="mobile-cta">
-        <a href="tel:919810168635" className="mobile-cta-call">
+        <a href="tel:919891140505" className="mobile-cta-call">
           <Phone size={15} aria-hidden="true" /> Call
         </a>
-        <a href="https://wa.me/919810168635" className="mobile-cta-whatsapp">
+        <a href="https://wa.me/919891140505" className="mobile-cta-whatsapp">
           <MessageCircle size={15} aria-hidden="true" /> WhatsApp
         </a>
       </div>

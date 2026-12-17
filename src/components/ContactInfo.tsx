@@ -15,7 +15,7 @@ export default function ContactInfo() {
         <div>
           <div className="contact-info-label">Phone</div>
           <div className="contact-info-value">
-            <a href="tel:+919810168635">+91 98101 68635</a> /{" "}
+            <a href="tel:+919891140505">+91 98911 40505</a> /{" "}
             <a href="tel:01125792874">011-25792874</a>
           </div>
         </div>

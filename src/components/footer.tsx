@@ -212,8 +212,8 @@ export default function Footer() {
 
           <div className="ls-contact-item">
             <span className="ls-contact-icon">📱</span>
-            <a href="tel:+919810168635">
-              +91-9810168635 (10AM-6:30PM)
+            <a href="tel:+919891140505">
+              +91-9891140505 (10AM-6:30PM)
             </a>
           </div>
 

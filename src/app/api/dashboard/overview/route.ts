@@ -109,11 +109,11 @@ export async function GET(request: NextRequest) {
         .limit(10)
         .lean(),
 
-      // 7. Recent 5 eligibility inquiries
+      // 7. Recent eligibility inquiries (all fields)
       EligibilityLead.find()
-        .select('fullName phone loanType monthlyIncome maxLoanEligible createdAt')
+        .select('fullName phone loanType occupation monthlyIncome existingEmi cibil maxLoanEligible estimatedEmi foirPercent eligibilityStatus source createdAt')
         .sort({ createdAt: -1 })
-        .limit(5)
+        .limit(50)
         .lean()
         .catch(() => []),
     ]);
@@ -167,8 +167,15 @@ export async function GET(request: NextRequest) {
         fullName: item.fullName,
         phone: item.phone,
         loanType: item.loanType,
-        monthlyIncome: item.monthlyIncome,
-        maxLoanEligible: item.maxLoanEligible,
+        occupation: item.occupation || 'Salaried',
+        monthlyIncome: item.monthlyIncome || 0,
+        existingEmi: item.existingEmi || 0,
+        cibil: item.cibil || 'unknown',
+        maxLoanEligible: item.maxLoanEligible || 0,
+        estimatedEmi: item.estimatedEmi || 0,
+        foirPercent: item.foirPercent || 0,
+        eligibilityStatus: item.eligibilityStatus || 'good',
+        source: item.source || 'Eligibility Checker',
         createdAt: item.createdAt,
       })),
     });

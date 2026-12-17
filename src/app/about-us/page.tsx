@@ -88,7 +88,7 @@ export default function AboutUs() {
         name: "LoanSaarthi",
         url: "https://www.loansaarthi.com",
         logo: "https://www.loansaarthi.com/logo.png",
-        telephone: "+91-9810168635",
+        telephone: "+91-9891140505",
         priceRange: "₹₹",
         address: {
           "@type": "PostalAddress",
@@ -306,10 +306,10 @@ export default function AboutUs() {
               consultation.
             </p>
             <div className="contact-actions">
-              <a href="tel:917669486600" className="btn-call">
+              <a href="tel:919891140505" className="btn-call">
                 <Phone size={16} aria-hidden="true" /> Call Us
               </a>
-              <a href="https://wa.me/917669486600" className="btn-whatsapp">
+              <a href="https://wa.me/919891140505" className="btn-whatsapp">
                 <MessageCircle size={16} aria-hidden="true" /> WhatsApp
               </a>
             </div>
@@ -319,10 +319,10 @@ export default function AboutUs() {
 
       {/* ---------------- MOBILE STICKY CTA ---------------- */}
       <div className="mobile-cta">
-        <a href="tel:917669486600" className="mobile-cta-call">
+        <a href="tel:919891140505" className="mobile-cta-call">
           <Phone size={15} aria-hidden="true" /> Call
         </a>
-        <a href="https://wa.me/917669486600" className="mobile-cta-whatsapp">
+        <a href="https://wa.me/919891140505" className="mobile-cta-whatsapp">
           <MessageCircle size={15} aria-hidden="true" /> WhatsApp
         </a>
       </div>

@@ -285,7 +285,7 @@ export default function WeddingLoanModal() {
         {/* Title */}
         <h3 className={styles.title}>
           Khushiyon Ki Shehnai,{" "}
-          <span className={styles.titleHighlight}>Bina peshu Ki Tanhai!</span>
+          <span className={styles.titleHighlight}>Bina paishu Ki Tanhai!</span>
         </h3>
 
         {/* Subtitle */}

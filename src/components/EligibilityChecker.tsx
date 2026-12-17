@@ -165,7 +165,7 @@ export default function EligibilityChecker({
 }: Props) {
   const [loanType, setLoanType] = useState<LoanType>("personal");
   const [employment, setEmployment] = useState<Employment>("salaried");
-  const [income, setIncome] = useState("50000");
+  const [income, setIncome] = useState("");
   const [existingEmi, setExistingEmi] = useState("");
   const [cibil, setCibil] = useState<Cibil>("750+");
 
@@ -248,6 +248,8 @@ export default function EligibilityChecker({
           loanAmount: result.maxLoan,
           maxLoan: result.maxLoan,
           emi: result.emi,
+          foirPercent: result.foirPercent,
+          eligibilityStatus: result.status,
         }),
       });
 
@@ -353,28 +355,12 @@ export default function EligibilityChecker({
                         id="ec-income"
                         type="text"
                         inputMode="numeric"
-                        placeholder="e.g. 50000"
+                        placeholder="Enter your exact monthly salary (e.g. 42000)"
                         value={income}
                         onChange={handleIncomeChange}
                         className={styles.input}
                         required
                       />
-                    </div>
-                    <div className={styles.quickPresets}>
-                      {[30000, 50000, 75000, 100000, 150000].map((amt) => (
-                        <button
-                          type="button"
-                          key={amt}
-                          className={
-                            incomeNum === amt
-                              ? styles.presetChipActive
-                              : styles.presetChip
-                          }
-                          onClick={() => setIncome(String(amt))}
-                        >
-                          ₹{amt >= 100000 ? `${amt / 100000} Lakh` : `${amt / 1000}k`}
-                        </button>
-                      ))}
                     </div>
                   </div>
 
