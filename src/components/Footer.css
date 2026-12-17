@@ -190,6 +190,47 @@
 }
 
 /* ==========================================
+   Google Ads Compliance Disclosures
+   ========================================== */
+.ls-footer-disclosure {
+  border-top: 1px solid var(--footer-border);
+  background-color: rgba(5, 24, 16, 0.45);
+}
+
+.ls-footer-disclosure-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem;
+}
+
+.ls-footer-disclosure-title {
+  margin: 0 0 0.75rem 0;
+  color: #f5c563;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ls-footer-disclosure-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ls-footer-disclosure-grid p {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.ls-footer-disclosure-grid strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ==========================================
    Bottom Sub-Footer
    ========================================== */
 .ls-footer-bottom {
@@ -246,6 +287,10 @@
     grid-template-columns: 1fr;
     gap: 2.2rem;
     padding: 3rem 1.25rem 2rem 1.25rem;
+  }
+
+  .ls-footer-disclosure-inner {
+    padding: 1.25rem;
   }
 
   .ls-footer-bottom-container {

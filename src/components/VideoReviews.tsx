@@ -21,27 +21,27 @@ function getYouTubeId(url: string): string {
 const VIDEO_REVIEWS: YoutubeReview[] = [
   {
     id: "1",
-    customerName: "Rajesh Sharma",
-    loanDetails: "Personal Loan • Delhi",
-    youtubeUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    customerName: "Customer Story #1",
+    loanDetails: "LoanSaarthi Verified Review",
+    youtubeUrl: "https://www.youtube.com/shorts/E1EoORcIU9I",
   },
   {
     id: "2",
-    customerName: "Priya Verma",
-    loanDetails: "Business Loan • Noida",
-    youtubeUrl: "https://www.youtube.com/shorts/aqz-KE-bpKQ",
+    customerName: "Customer Story #2",
+    loanDetails: "LoanSaarthi Verified Review",
+    youtubeUrl: "https://www.youtube.com/shorts/E8ySal6RXzY",
   },
   {
     id: "3",
-    customerName: "Amitabh Singh",
-    loanDetails: "Wedding Loan • Gurugram",
-    youtubeUrl: "https://youtu.be/LXb3EKWsInQ",
+    customerName: "Customer Story #3",
+    loanDetails: "LoanSaarthi Verified Review",
+    youtubeUrl: "https://www.youtube.com/shorts/w31-Xd-Qo4g",
   },
   {
     id: "4",
-    customerName: "Neha Gupta",
-    loanDetails: "Home Renovation • Ghaziabad",
-    youtubeUrl: "https://www.youtube.com/watch?v=ysz5S6PUM-U",
+    customerName: "Customer Story #4",
+    loanDetails: "LoanSaarthi Verified Review",
+    youtubeUrl: "https://www.youtube.com/shorts/Odp3_-yXo48",
   },
 ];
 

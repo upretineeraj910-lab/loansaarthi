@@ -10,6 +10,7 @@ export interface AchievementImage {
   image: string; // public/achievements/ folder me photo daal kar yahan path likhein
   title?: string;
   subtitle?: string;
+  rotation?: 90 | 180 | 270;
 }
 
 const DEFAULT_ACHIEVEMENT_IMAGES: AchievementImage[] = [
@@ -38,6 +39,13 @@ const DEFAULT_ACHIEVEMENT_IMAGES: AchievementImage[] = [
     subtitle: "LoanSaarthi Highlights",
   },
 ];
+
+function getRotationClass(rotation?: 90 | 180 | 270): string {
+  if (rotation === 90) return styles.rotate90;
+  if (rotation === 180) return styles.rotate180;
+  if (rotation === 270) return styles.rotate270;
+  return "";
+}
 
 function getVisibleCount(width: number): number {
   if (width < 768) return 1;
@@ -204,7 +212,7 @@ export default function CompanyAchievements({ images }: CompanyAchievementsProps
                   <div className={styles.imageFrame}>
                     {!hasFailed ? (
                       <>
-                        <div className={styles.imageInner}>
+                        <div className={`${styles.imageInner} ${getRotationClass(item.rotation)}`}>
                           <Image
                             src={item.image}
                             alt={item.title || `LoanSaarthi achievement ${itemIndex + 1}`}
@@ -309,13 +317,15 @@ export default function CompanyAchievements({ images }: CompanyAchievementsProps
               Close <X className="w-5 h-5" />
             </button>
             <div className={styles.modalImageWrap}>
-              <Image
-                src={activeItem.image}
-                alt={activeItem.title || "LoanSaarthi achievement"}
-                fill
-                sizes="(max-width: 768px) 95vw, 832px"
-                className={styles.modalImage}
-              />
+              <div className={`${styles.imageInner} ${getRotationClass(activeItem.rotation)}`}>
+                <Image
+                  src={activeItem.image}
+                  alt={activeItem.title || "LoanSaarthi achievement"}
+                  fill
+                  sizes="(max-width: 768px) 95vw, 832px"
+                  className={styles.modalImage}
+                />
+              </div>
             </div>
             {(activeItem.title || activeItem.subtitle) && (
               <div className={styles.modalCaption}>

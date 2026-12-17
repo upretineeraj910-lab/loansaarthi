@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import fs from "fs";
 import path from "path";
 import Script from "next/script";
@@ -30,20 +31,34 @@ import EligibilityChecker from "@/components/EligibilityChecker";
 
 const IMAGE_EXT_REGEX = /\.(jpe?g|png|webp|avif)$/i;
 
+// Agar koi photo ulta/tedha save hua hai toh uska exact filename aur angle (90 | 180 | 270) yahan likhein
+const FILENAME_ROTATIONS: Record<string, 90 | 180 | 270> = {
+  // "example-upside-down.jpg": 180,
+};
+
+function getExtPriority(ext: string): number {
+  const lower = ext.toLowerCase();
+  if (lower === ".avif") return 4;
+  if (lower === ".webp") return 3;
+  if (lower === ".png") return 2;
+  return 1;
+}
+
 function scanPublicImages(folderName: string): AchievementImage[] {
-  const baseDir = path.join(process.cwd(), "public", folderName);
+  const publicDir = path.join(process.cwd(), "public");
+  const baseDir = path.join(publicDir, folderName);
   if (!fs.existsSync(baseDir)) return [];
 
-  const collected: string[] = [];
+  const filePaths: string[] = [];
 
   const walk = (dir: string) => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name.startsWith(".") || entry.name === "__MACOSX") continue;
       const fullPath = path.join(dir, entry.name);
       if (entry.isDirectory()) {
         walk(fullPath);
       } else if (entry.isFile() && IMAGE_EXT_REGEX.test(entry.name)) {
-        const rel = path.relative(path.join(process.cwd(), "public"), fullPath);
-        collected.push("/" + rel.replace(/\\/g, "/"));
+        filePaths.push(fullPath);
       }
     }
   };
@@ -54,14 +69,46 @@ function scanPublicImages(folderName: string): AchievementImage[] {
     return [];
   }
 
-  collected.sort((a, b) =>
+  filePaths.sort((a, b) =>
     a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" })
   );
 
-  return collected.map((imgPath, index) => ({
-    id: `achievement-${index + 1}`,
-    image: imgPath,
-  }));
+  // Deduplicate by exact file content (SHA-256) and same-stem format duplicates (.jpg + .webp)
+  const seenHashes = new Set<string>();
+  const byStem = new Map<string, { fullPath: string; ext: string }>();
+
+  for (const fullPath of filePaths) {
+    try {
+      const hash = crypto
+        .createHash("sha256")
+        .update(fs.readFileSync(fullPath))
+        .digest("hex");
+      if (seenHashes.has(hash)) continue;
+      seenHashes.add(hash);
+
+      const ext = path.extname(fullPath);
+      const stemKey = path
+        .join(path.dirname(fullPath), path.basename(fullPath, ext))
+        .toLowerCase();
+      const existing = byStem.get(stemKey);
+
+      if (!existing || getExtPriority(ext) > getExtPriority(existing.ext)) {
+        byStem.set(stemKey, { fullPath, ext });
+      }
+    } catch {
+      continue;
+    }
+  }
+
+  return Array.from(byStem.values()).map(({ fullPath }, index) => {
+    const rel = path.relative(publicDir, fullPath);
+    const fileName = path.basename(fullPath);
+    return {
+      id: `achievement-${index + 1}`,
+      image: "/" + rel.replace(/\\/g, "/"),
+      rotation: FILENAME_ROTATIONS[fileName],
+    };
+  });
 }
 
 function getAchievementImages(): AchievementImage[] {
@@ -169,7 +216,7 @@ export default function Home() {
       </div>
 
       {/* ---------------- VIDEO REVIEWS ---------------- */}
-      {/* <VideoReviews /> */}
+      <VideoReviews />
 
       {/* ---------------- LOAN PRODUCTS & CATEGORIES ---------------- */}
       <div id="Loan">

@@ -227,6 +227,33 @@ export default function Footer() {
         </div>
       </div>
 
+      {/* Google Ads Financial Products & Services Disclosures */}
+      <div
+        className="ls-footer-disclosure border-t border-amber-200/20"
+        aria-label="Loan Terms and Regulatory Disclosures"
+      >
+        <div className="ls-footer-disclosure-inner text-xs leading-relaxed text-gray-300">
+          <p className="ls-footer-disclosure-title text-xs font-semibold uppercase tracking-wider text-[#f5c563]">
+            Important Loan &amp; APR Disclosures
+          </p>
+
+          <div className="ls-footer-disclosure-grid">
+            <p>
+              <strong className="text-white">Repayment Tenure:</strong> Minimum 12 months to Maximum 96 months.
+            </p>
+            <p>
+              <strong className="text-white">Interest Rate &amp; Maximum APR:</strong> Interest rates start from 9.99% p.a. (up to 36% APR maximum, inclusive of applicable processing fees and charges, depending on partner Bank/NBFC policy and applicant credit profile).
+            </p>
+            <p>
+              <strong className="text-white">Representative Example:</strong> For a loan/consolidation plan of ₹1,00,000 for a tenure of 12 months at an interest rate of 11% p.a. and a 1% processing fee (₹1,000 + applicable GST), the estimated monthly EMI is ₹8,838, total interest payable is ₹6,058, and the total amount payable is ₹1,07,058 (excluding GST on processing fee).
+            </p>
+            <p>
+              <strong className="text-white">Disclaimer:</strong> LoanSaarthi is a loan facilitation and comparison platform, not a direct lender or bank. All loans and balance transfer plans are subject to credit approval by our partner RBI-registered Banks and NBFCs.
+            </p>
+          </div>
+        </div>
+      </div>
+
       {/* Bottom */}
       <div className="ls-footer-bottom">
         <div className="ls-footer-bottom-container">
